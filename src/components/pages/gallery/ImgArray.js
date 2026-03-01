@@ -25,6 +25,7 @@ const imgArray = [
 
 class ImgObject2 {
     constructor(fileName,tags){
+        this.imgName = fileName;
         this.fullSize = `../imgs/new/fullSize/${fileName}`;
         this.px2000 = `../imgs/new/2000px/${fileName}`;
         this.px1000 = `../imgs/new/1000px/${fileName}`;

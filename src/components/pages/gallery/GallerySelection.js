@@ -36,10 +36,10 @@ export default function GallerySelection(){
                     }
                 });
             });
-            const currentIndex = newArray.findIndex((ele) => ele === tag);
-            if (currentIndex > -1) { // only splice array when item is found
-                newArray.splice(currentIndex, 1); // 2nd parameter means remove one item only
-            }
+            // const currentIndex = newArray.findIndex((ele) => ele === tag);
+            // if (currentIndex > -1) { // only splice array when item is found
+            //     newArray.splice(currentIndex, 1); // 2nd parameter means remove one item only
+            // }
             return newArray;
         });        
     },[imgArray2,tag]);
@@ -95,7 +95,7 @@ export default function GallerySelection(){
                 {distinctTags.map((tag) => <TagContainer tag={tag} imgArray={imgArray2} small={true}/>)}
             </div>
             <div ref={galleryRef} className={styles.galleryGrid} style={{gridAutoRows: `${imageHeight !== 0? imageHeight+'px' : '40vh'}`}}>
-                {tagImgs.map((obj) => <GalleryElement2 imgObject={obj}/>)}
+                {tagImgs.map((obj) => <GalleryElement2 imgObject={obj} tag={tag}/>)}
             </div>
         </main>
     )

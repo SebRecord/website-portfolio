@@ -11,31 +11,49 @@
     transition: 0.1s;
 }
 .tagContainer.small{
-    flex: 1 1 0;
+    /* padding: 1rem; */
     aspect-ratio: unset;
-    width: 13rem;
-    height: 5rem;
-    min-height: 3rem;
-    border-radius: 5rem
+    min-height: unset;
+    background-color: var(--bright-snow);
+    height: fit-content;
+    width: fit-content;
+    border-radius: 5rem;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.1s;
 }
 .tagContainer:active{
     transform: scale(0.95);
 }
 .imgContainer{
+    border-radius: 50%;
+    overflow: hidden;
     height: 100%;
     width: 100%;
     position: absolute;
     top: 0;
 }
+.tagContainer.small .imgContainer{
+    border-radius: 5rem;
+}
 .imgContainer img{
+    border-radius: 50%;
     position: absolute;
     top: 0;
     height: 100%;
     width: 100%;
     object-fit: cover;
 }
+.tagContainer.small .imgContainer img{
+    border-radius: 5rem;
+}
 .imgContainer img.blurred{
-    filter: blur(2rem);
+    /* filter: blur(2rem); */
+    border-radius: 50%;
+}
+.tagContainer.small .imgContainer img.blurred{
+    border-radius: 5rem;
 }
 .overlay{
     height: 100%;
@@ -49,14 +67,52 @@
     transition: 0.5s;
     z-index: 3;
 }
+
+.tagContainer.small .overlay{
+    position: relative;
+    padding: 1.125rem;
+}
 .tagContainer:hover .overlay{
     background-color: hsla(180, 11%, 96%, 0.0);
 }
-.overlay h2{
+.overlay h2,
+.overlay p{
     color: var(--ink-black);
     transition: 0.5s;
 }
 .tagContainer:hover .overlay h2,
 .tagContainer:hover .overlay p{
     opacity: 0;
+}
+
+/* @media screen and (max-width: 800px){
+    .tagContainer:hover .overlay{
+        background-color: hsla(180, 11%, 96%, 0.75);
+    }
+    .tagContainer:hover .overlay h2,
+    .tagContainer:hover .overlay p{
+        opacity: 0;
+    }
+} */
+
+@media (pointer: coarse){
+    .overlay,
+    .overlay h2,
+    .overlay p{
+        transition: 0.1s;
+    }
+    .tagContainer:hover .overlay{
+        background-color: hsla(180, 11%, 96%, 0.75);
+    }
+    .tagContainer:hover .overlay h2,
+    .tagContainer:hover .overlay p{
+        opacity: 1;
+    }
+    .tagContainer:active .overlay{
+        background-color: hsla(180, 11%, 96%, 0.0);
+    }
+    .tagContainer:active .overlay h2,
+    .tagContainer:active .overlay p{
+        opacity: 0;
+    }
 }

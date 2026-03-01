@@ -80,16 +80,22 @@ main{
     .galleryGrid{
         grid-template-columns: repeat(3,1fr);
         gap: 0.125rem;
+        margin: 1rem 1rem;
     }
 }
 @media screen and (max-width: 800px){
-
     .top{
         margin: 5rem 0 0 0;
         padding: 0 1rem;
     }
     .tagContainer{
         gap: 1rem;
-        padding: 0 1rem;
+        margin: 0;
+        padding: 0 0rem;
+    }
+    .galleryGrid{
+        grid-template-columns: repeat(3,1fr);
+        gap: 0.125rem;
+        margin: 1rem 0.125rem;
     }
 }

@@ -4,6 +4,7 @@ import Home from './components/pages/home/Home';
 import Root from './components/pages/Root';
 import Gallery from './components/pages/gallery/Gallery';
 import GallerySelection from './components/pages/gallery/GallerySelection';
+import ImageViewer from './components/pages/gallery/ImageViewer';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="home" element={ <Home/> }/>
           <Route path="gallery" element={ <Gallery/> }/>
           <Route path="gallery/:tag" element={ <GallerySelection/> }/>
+          <Route path="galleryImage" element={ <ImageViewer/> }/>
         </Route>
       </Routes>
     </BrowserRouter>

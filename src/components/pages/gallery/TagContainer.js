@@ -27,16 +27,31 @@ export default function TagContainer({tag,imgArray,small}){
         navigate(`/gallery/${tag}`)
     }
 
-    return(
-        <div className={`${styles.tagContainer} ${small? styles.small : ''}`} onClick={handleClick}>
-            <div className={styles.imgContainer}>
-                <img className={styles.blurred} src={randImg? randImg.px20 : imgArray.px20} style={{opacity: `${loadedA? 1 : 0}`, zIndex: 1}} onLoad={() => setLoadedA(true)}/>
-                 <img src={randImg? randImg.px1000 : imgArray.px1000} style={{opacity: `${loadedB? 1 : 0}`, zIndex: 2, transition: `${loadedB? '0.5s' : '1s'}`}} onLoad={() => setLoadedB(true)}/>
+   
+    if(small){
+        return(
+            <div key={`smallCon${tag}`} className={`${styles.tagContainer} ${styles.small}`} onClick={handleClick}>
+                <div className={styles.overlay}>
+                    <p>{capitalizeFirstLetter(tag)}</p>
+                </div>
+                <div className={styles.imgContainer}>
+                    <img className={styles.blurred} src={randImg? randImg.px20 : imgArray.px20} style={{opacity: `${loadedA? 1 : 0}`, zIndex: 1}} onLoad={() => setLoadedA(true)}/>
+                    <img src={randImg? randImg.px1000 : imgArray.px1000} style={{opacity: `${loadedB? 1 : 0}`, zIndex: 2, transition: `${loadedB? '0.5s' : '1s'}`}} onLoad={() => setLoadedB(true)}/>
+                </div>
             </div>
-            <div className={styles.overlay}>
-                {small? <p>{capitalizeFirstLetter(tag)}</p> : <h2>{capitalizeFirstLetter(tag)}</h2>}
+        )
+    } else {
+        return(
+            <div key={`largeCon${tag}`} className={`${styles.tagContainer}`} onClick={handleClick}>
+                <div className={styles.imgContainer}>
+                    <img className={styles.blurred} src={randImg? randImg.px20 : imgArray.px20} style={{opacity: `${loadedA? 1 : 0}`, zIndex: 1}} onLoad={() => setLoadedA(true)}/>
+                    <img src={randImg? randImg.px1000 : imgArray.px1000} style={{opacity: `${loadedB? 1 : 0}`, zIndex: 2, transition: `${loadedB? '0.5s' : '1s'}`}} onLoad={() => setLoadedB(true)}/>
+                </div>
+                <div className={styles.overlay}>
+                    <h2>{capitalizeFirstLetter(tag)}</h2>
+                </div>
+                
             </div>
-            
-        </div>
-    )
+        )
+    }
 }

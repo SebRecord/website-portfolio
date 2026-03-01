@@ -1,7 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from './GalleryElement2.module.css';
+import { useNavigate } from "react-router-dom";
 
-export default function GalleryElement2({imgObject}){
+export default function GalleryElement2({imgObject,tag}){
+
+    const navigate = useNavigate();
+
+    const handleNavigate = () => {
+        navigate(`/galleryImage?tag=${tag}&img=${imgObject.imgName}`)
+    }
 
     const [loadedA,setLoadedA] = useState(false);
     const [loadedB,setLoadedB] = useState(false);
@@ -27,13 +34,13 @@ export default function GalleryElement2({imgObject}){
     
 
     return (
-       <div className={styles.wrapper} style={{gridColumn: `${portrait? 'span 1' : 'span 2'}`}}>
+       <div className={styles.wrapper} onClick={handleNavigate} style={{gridColumn: `${portrait? 'span 1' : 'span 2'}`}}>
             <div className={styles.imgWrapperDiv}>
                 <img className={styles.blurred} style={{opacity: `${loadedA? 1 : 0}`, zIndex: 1}} src={imgObject.px20} onLoad={() => setLoadedA(true)}/>
                 <img ref={imageRef} style={{opacity: `${loadedB? 1 : 0}`, zIndex: 2, transition: `${loadedB? '0.5s' : '1s'}`}} src={imgObject.px1000} onLoad={() => setLoadedB(true)} loading={"lazy"}/>
-                <div className={styles.circleContainer}>
+                {/* <div className={styles.circleContainer}>
                     <button type="button" className={styles.circleButton}></button>
-                </div>
+                </div> */}
             </div>
         </div>
     )
