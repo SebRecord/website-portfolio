@@ -1,0 +1,35 @@
+.outerCon{
+    height: 20rem;
+    width: auto;
+    aspect-ratio: 1;
+    position: relative;
+}
+.introPictureRoundel{
+    height: 20rem;
+    width: auto;
+    aspect-ratio: 1;
+    border-radius: 100%;
+    overflow: hidden;
+    position: relative;
+    border: 0.5rem solid var(--bright-snow);
+    background-color: var(--bright-snow);
+    z-index: 3;
+    cursor: pointer;
+}
+.introPictureRoundel img{
+    position: absolute;
+    top: 0;
+    left: -15%;
+    height: 100%;
+    z-index: 2;
+}
+.circle{
+    cursor: pointer;
+    transition: 0.5s;
+    z-index: 1;
+    position: absolute;
+    width: 1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--dusty-grape);
+}

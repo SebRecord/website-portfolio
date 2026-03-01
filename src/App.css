@@ -1,38 +1,100 @@
-.App {
-  text-align: center;
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Lexend', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+}
+:root{
+  --dark-spruce: #26532bff;
+  --shamrock: #399e5aff;
+  --tropical-teal: #5abcb9ff;
+  --turquoise: #63e2c6ff;
+  --cyan-glow: #6ef9f5ff;
+
+  --off-white: #f5f7f7;
+  --prussian-blue: #0e1c36ff;
+  --prussian-blue-transparent: #0e1c3633;
+
+  --dark-prussian-blue: #070d1a;
+  --lavender-grey: #797a9eff; /* not used for text background */
+  --deep-sky-blue: #3abeffff; /*can be used for text background */
+  --dim-grey: #72727eff; /* not used for text background */
+  --dark-dim-grey: #4f4f57;
+
+  /* CSS HEX */
+  --bright-snow: #f5f7f7;
+  --ink-black: #070d1a;
+  --dusty-grape: #545578;
+  --deep-sky-blue: #3abeff;
+  --gunmetal: #414148;
+
+  /* CSS HSL */
+  --bright-snow: hsla(180, 11%, 96%, 1);
+  --ink-black: hsla(221, 58%, 6%, 1);
+  --dusty-grape: hsla(238, 18%, 40%, 1);
+  --deep-sky-blue: hsla(200, 100%, 61%, 1);
+  --gunmetal: hsla(240, 5%, 27%, 1);
+
+}
+br{
+  line-height: 0rem;
+}
+html {
+  font-size: 16px;
+  color: var(--ink-black);
+  scroll-behavior: smooth;
+  background-color: var(--off-white);
+}
+body{
+  margin: 0;
+  height: 100%;
+}
+h1{
+  font-size: 5.0625rem;
+  font-weight: 400;
+  letter-spacing: calc(1rem * -100/1000);
+}
+h2{
+  font-size: 3.375rem;
+  font-weight: 300;
+  color: var(--gunmetal)
+}
+h3{
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+h4{
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+p {
+  font-size: 1.125rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@media screen and (max-width: 800px){
+  h1{
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: calc(1rem * -100/1000);
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  h2{
+    font-size: 2.35rem;
+    font-weight: 300;
+    color: var(--gunmetal)
   }
-  to {
-    transform: rotate(360deg);
+  h3{
+    font-size: 1.875rem;
+    font-weight: 500;
+  }
+  h4{
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  p {
+    font-size: 1.125rem;
   }
 }

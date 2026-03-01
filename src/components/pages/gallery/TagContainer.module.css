@@ -1,0 +1,62 @@
+.tagContainer{
+    /* padding: 1rem; */
+    aspect-ratio: 1;
+    background-color: var(--bright-snow);
+    height: 30vh;
+    min-height: 21rem;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.tagContainer.small{
+    flex: 1 1 0;
+    aspect-ratio: unset;
+    width: 13rem;
+    height: 5rem;
+    min-height: 3rem;
+    border-radius: 5rem
+}
+.tagContainer:active{
+    transform: scale(0.95);
+}
+.imgContainer{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+}
+.imgContainer img{
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.imgContainer img.blurred{
+    filter: blur(2rem);
+}
+.overlay{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    background-color: hsla(180, 11%, 96%, 0.75);
+    transition: 0.5s;
+    z-index: 3;
+}
+.tagContainer:hover .overlay{
+    background-color: hsla(180, 11%, 96%, 0.0);
+}
+.overlay h2{
+    color: var(--ink-black);
+    transition: 0.5s;
+}
+.tagContainer:hover .overlay h2,
+.tagContainer:hover .overlay p{
+    opacity: 0;
+}

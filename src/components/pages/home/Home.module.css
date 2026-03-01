@@ -1,0 +1,107 @@
+main {
+    -webkit-container-type: inline-size; 
+    container-type: inline-size; 
+    position: relative;
+    width: 100%;
+    height: fit-content;
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+.canvasContainer{
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+.landingBlock{
+    height: 100vh;
+    display: grid;
+    align-content: end;
+    padding: 4rem;
+}
+.intro{
+    padding: 7.5rem 0;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 5rem;
+}
+
+.mediumWidth{
+    width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.colorWrapDustyGrape{
+    background-color: var(--dusty-grape);
+}
+.technologies{
+    padding: 7.5rem 0;
+}
+.technologies h3{
+    color: var(--bright-snow);
+}
+.technologyIcons{
+    margin: 5rem 0;
+    display: flex;
+    flex-flow: row wrap;
+    /* justify-items: center; */
+    justify-content: center;
+    gap: 5rem;
+}
+.technologyIcons .iconCon{
+    height: 7.5rem;
+    aspect-ratio: 1;
+    /* background-color: var(--deep-sky-blue); */
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    position: relative;
+}
+.technologyIcons .iconCon div{
+    position: absolute;
+    color: var(--bright-snow);
+    /* backdrop-filter: blur(10px); */
+    height: 100%;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.technologyIcons img{
+    height: 7.5rem;
+    aspect-ratio: 1;
+    transition: 0.5s;
+}
+.technologyIcons .iconCon:hover img{
+    transform: scale(1.1);
+}
+
+@media screen and (max-width: 800px){
+    .landingBlock{
+        height: 100dvh;
+        padding: 1rem;
+    }
+    .mediumWidth{
+        width: calc(100cqw - 2rem);
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+    .intro{
+        padding: 5rem 0 7.5rem 0;
+        display: flex;
+        flex-flow: column;
+    }
+    .technologies{
+        padding: 5rem 0;
+    }
+    .technologyIcons .iconCon:hover img{
+        transform: scale(1);
+    }
+    .technologyIcons .iconCon:active img{
+        transform: scale(1.1);
+    }
+}
