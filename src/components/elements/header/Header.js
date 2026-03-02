@@ -11,16 +11,31 @@ export default function Header(){
         navigate(path)
     }
 
-    return (
-        <header>
-            <nav>
-                <ul>
-                    <li><NavLink target="_top" to={'/home'}>Home</NavLink></li>
-                    <li><NavLink target="_top" to={'/cv'}>CV</NavLink></li>
-                    <li><NavLink target="_top" to={'/gallery'} >Gallery</NavLink></li>
-                    <li><NavLink target="_top" to={'/contact'}>Contact</NavLink></li>
-                </ul>
-            </nav>
-        </header>
-    )
+    if(window.innerWidth < window.innerHeight){
+        return (
+            <header>
+                <nav>
+                    <ul>
+                        <li><NavLink target="_top" to={'/home'}>Home</NavLink></li>
+                        {/* <li><NavLink target="_top" to={'/cv'}>CV</NavLink></li> */}
+                        <li><NavLink target="_top" to={'/gallery'} >Gallery</NavLink></li>
+                        {/* <li><NavLink target="_top" to={'/contact'}>Contact</NavLink></li> */}
+                    </ul>
+                </nav>
+            </header>
+        )
+    } else {
+        return (
+            <header>
+                <nav>
+                    <ul>
+                        <li><NavLink target="_top" to={'/home'}>Home</NavLink></li>
+                        {/* <li><NavLink target="_top" to={'/cv'}>CV</NavLink></li> */}
+                        <li><NavLink target="_top" to={'/gallery'} >Gallery</NavLink></li>
+                        {/* <li><NavLink target="_top" to={'/contact'}>Contact</NavLink></li> */}
+                    </ul>
+                </nav>
+            </header>
+        )
+    }
 }

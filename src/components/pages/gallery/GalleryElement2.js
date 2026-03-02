@@ -7,7 +7,7 @@ export default function GalleryElement2({imgObject,tag}){
     const navigate = useNavigate();
 
     const handleNavigate = () => {
-        navigate(`/galleryImage?tag=${tag}&img=${imgObject.imgName}`)
+        navigate(`/gallery/${tag}?view=${true}&img=${imgObject.imgName}`)
     }
 
     const [loadedA,setLoadedA] = useState(false);

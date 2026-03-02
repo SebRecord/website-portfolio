@@ -6,12 +6,15 @@ import TagContainer from "./TagContainer";
 import { capitalizeFirstLetter } from "../../functions/Functions";
 import GalleryElement2 from "./GalleryElement2";
 import { useLocation } from "react-router-dom";
+import ImageViewer2 from "./ImageViewer";
 
 export default function GallerySelection(){
 
     const location = useLocation();
 
     const galleryRef = useRef(null);
+
+    const [openImageViewer,setOpenImageViewer] = useState(false);
 
     const [tag,setTag] = useState(location.pathname.replace('/gallery/',''));
 
@@ -21,8 +24,14 @@ export default function GallerySelection(){
 
     useEffect(() => {
         console.log('refresh');
-        setTagImgs([]);
-        setTag(location.pathname.replace('/gallery/',''));
+        // setTagImgs([]);
+        const newTag = location.pathname.replace('/gallery/','').split('?')[0];
+        setTag((prev) => {
+            if(prev !== newTag){
+                setTagImgs([]);
+            }
+            return newTag;
+        });
     },[location])
 
     useEffect(() => {  
@@ -88,6 +97,7 @@ export default function GallerySelection(){
 
     return (
         <main>
+            <ImageViewer2 open={openImageViewer} setOpen={setOpenImageViewer} tag={tag} tagImgs={tagImgs} />
             <section className={styles.top}>
                 <h1>Gallery</h1><h2>{capitalizeFirstLetter(tag)}</h2>
             </section>

@@ -1,5 +1,20 @@
+.fixedDiv{
+    position: fixed;
+    top: 0;
+    z-index: 8;
+    height: 100vh;
+    width: 100cqw;
+    background-color: hsla(240, 5%, 27%, 0.85);
+    backdrop-filter: blur(3rem);
+    transition: 0.5s;
+    overflow: hidden;
+}
 .top{
     height: 6rem;
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    justify-items: end;
 }
 .middle{
     height: calc(100vh - 12rem);
@@ -10,7 +25,6 @@
 .bottom{
     height: 6rem;
     display: grid;
-    grid-template-columns: 15rem 1fr 15rem;
     gap: 1rem;
     padding: 1rem;
     justify-items: center;
@@ -19,8 +33,7 @@
     position: absolute;
     top: 0;
     display: grid;
-    /* grid-template-columns: minmax(0,100cqw);
-    grid-auto-columns: minmax(0,100cqw); */
+    cursor: pointer;
     height: 100%;
     transition: 0.5s;
     justify-content: center;
@@ -48,7 +61,7 @@
     transition: 0.3s;
     display: flex;
     justify-content: end;
-    background-color: var(--dusty-grape);
+    background-color: var(--bright-snow);
     /* box-shadow: 0 0 10px 0 var(--gunmetal); */
     padding: 0.5rem;
     border-radius: 5rem 5rem;
@@ -57,7 +70,7 @@
     display: grid;
     justify-items: center;
     align-content: center;
-    color: var(--bright-snow)
+    color: var(--ink-black)
 }
 .bottomNav *{
     flex: 1 1 0;
@@ -70,15 +83,15 @@
     font-size: 1rem;
     line-height: 2rem;
     cursor: pointer;
-    color: var(--bright-snow);
-    background-color: var(--dusty-grape);
+    background-color: var(--bright-snow);
+    color: var(--ink-black);
     border-radius: 2rem;
     transition: 0.15s;
     border: none;
 }
 .bottomNav button:active{
-    color: var(--dusty-grape);
-    background-color: var(--bright-snow);
+    color: var(--bright-snow);
+    background-color: var(--dusty-grape);
 }
 .bottomNav button:disabled{
     opacity: 0.5;
@@ -93,13 +106,13 @@
     text-decoration: none;
     display: block;
     height: 4rem;
-    width: 100%;
+    width: 15rem;
     padding: 0.5rem 1.5rem;
     font-size: 1rem;
     line-height: 2rem;
     cursor: pointer;
-    color: var(--bright-snow);
-    background-color: var(--gunmetal);
+    color: var(--ink-black);
+    background-color: var(--bright-snow);
     border-radius: 2rem;
     transition: 0.15s;
     border: none;
@@ -108,7 +121,22 @@
     color: var(--gunmetal);
     background-color: var(--bright-snow);
 }
+.mouseTracker{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--bright-snow);
+    height: 3rem;
+    line-height: 2rem;
+    width: fit-content;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    z-index: 8;
+}
 @media screen and (max-width: 800px){
+    .fixedDiv{
+        height: 100dvh;
+    }
     .top{
         height: 5rem;
     }
@@ -118,7 +146,7 @@
     .bottom{
         height: 5rem;
         display: grid;
-        grid-template-columns: minmax(0,1fr) minmax(0,3fr);
+        /* grid-template-columns: minmax(0,1fr) minmax(0,3fr); */
         gap: 1rem;
         padding: 1rem;
     }
@@ -140,7 +168,6 @@
         transition: 0.3s;
         display: flex;
         justify-content: end;
-        background-color: var(--dusty-grape);
         padding: 0.5rem;
         border-radius: 5rem 5rem;
     }
@@ -152,5 +179,8 @@
         height: 3rem;
         /* width: fit-content; */
         padding: 0.5rem 1.5rem;
+    }
+    .mouseTracker{
+        display: none;
     }
 }

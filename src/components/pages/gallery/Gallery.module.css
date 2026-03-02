@@ -32,6 +32,9 @@ main{
     justify-content: left;
     min-height: 100vh;
 }
+.galleryGrid:hover div img{
+    opacity: 0.5;
+}
 .tagContainer{
     display: flex;
     flex-flow: row wrap;

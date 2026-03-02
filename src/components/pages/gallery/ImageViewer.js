@@ -3,28 +3,33 @@ import styles from './ImageViewer.module.css';
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { imgArray2 } from "./ImgArray";
 
-export default function ImageViewer() {
+export default function ImageViewer({open,setOpen,tag,tagImgs}) {
 
     const navigate = useNavigate()
 
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const [tag,setTag] = useState('');
+    // const [tag,setTag] = useState('');
     const [imgName,setImgName] = useState('');
     const [index,setIndex] = useState(0);
-    const [tagImgs,setTagImgs] = useState([]);
+    const [mouseContent,setMouseContent] = useState('');
 
     const touchStartX = useRef(0);
     const touchEndX = useRef(0);
 
+    const mouseTrackerRef = useRef(null);
+
     const SWIPE_THRESHOLD = 50; // minimum px to count as swipe
 
-    const handleClickBack = () => {
-        navigate(`/gallery/${tag}`)
+    const handleClose = () => {
+        setSearchParams((searchParams) => {
+            searchParams.set('view',false);
+            return searchParams;
+        })
     }
     
     useEffect(() => {
-        setTag(searchParams.get('tag'));
+        setOpen(searchParams.get('view') === 'true')
         setImgName(searchParams.get('img'));
     },[searchParams]);
 
@@ -39,19 +44,12 @@ export default function ImageViewer() {
         }
     },[imgName,tagImgs])
 
-    useEffect(() => {
-        setTagImgs(() => {
-            if(tag === 'all'){
-                return imgArray2;
-            } else {
-                return imgArray2.filter((imgObj) => imgObj.tags.some((arrTag) => arrTag === tag));
-            }
-        });
-    },[imgArray2,tag]);
-
-    const previousImg = () => {
+    const previousImg = (close) => {
         setIndex((prev) => {
             if(prev <= 0){
+                if(close){
+                    handleClose();
+                }
                 return 0;
             } else {
                 return prev - 1
@@ -59,9 +57,12 @@ export default function ImageViewer() {
         })
     }
 
-    const nextImg = () => {
+    const nextImg = (close) => {
         setIndex((prev) => {
             if(prev >= tagImgs.length - 1){
+                if(close){
+                    handleClose();
+                }
                 return tagImgs.length - 1;
             } else {
                 return prev + 1
@@ -93,32 +94,67 @@ export default function ImageViewer() {
         const distance = touchStartX.current - touchEndX.current;
 
         if (distance > SWIPE_THRESHOLD) {
-            // Swiped left → next image
             nextImg();
         } else if (distance < -SWIPE_THRESHOLD) {
-            // Swiped right → previous image
             previousImg();
         }
     };
 
-    return (
-        <main>
-            <section className={styles.top}>
+    const getPosition = (e) => {
+        console.log("clientX: " + e.clientX + " - clientY: " + e.clientY);
+        console.log(e.target.getBoundingClientRect().left);
+        console.log(e.target.getBoundingClientRect().right);
+        if(e.clientX >= e.target.getBoundingClientRect().right/2){
+            nextImg(true);
+        } else {
+            previousImg(true);
+        }
+    }
 
+    const hideMouseTracker = () => {
+        mouseTrackerRef.current.style.opacity = '0';
+    }
+
+    const showMouseTracker = () => {
+        mouseTrackerRef.current.style.opacity = '1';
+    }
+
+    const mouseMove = (e) => {
+        mouseTrackerRef.current.style.top = e.clientY+(1.5*16)+'px';
+        mouseTrackerRef.current.style.left = e.clientX+(1.5*16)+'px';
+        if(e.clientX >= e.target.getBoundingClientRect().right/2){
+            if(index === tagImgs.length - 1){
+                setMouseContent('Close');
+            } else {
+                setMouseContent('Next');
+            }
+        } else {
+            if(index === 0){
+                setMouseContent('Close');
+            } else {
+                setMouseContent('Previous');
+            }
+        }
+    }
+
+    return (
+        <div className={styles.fixedDiv} style={{height: `${open? '100vh' : '0'}`}}>
+            <div ref={mouseTrackerRef} className={styles.mouseTracker} style={{opacity: '0'}}>{mouseContent}</div>
+            <section className={styles.top}>
+                <button type="button" className={styles.back} onClick={handleClose}>Close</button>
             </section>
-            <section className={styles.middle}>
-                <div className={styles.imageReel} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{left: `-${index*100}cqw`,gridTemplateColumns: `repeat(${tagImgs.length},100cqw)`}}>
+            <section className={styles.middle} onClick={getPosition}>
+                <div className={styles.imageReel} onMouseMove={mouseMove} onMouseEnter={showMouseTracker} onMouseLeave={hideMouseTracker} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{left: `-${index*100}cqw`,gridTemplateColumns: `repeat(${tagImgs.length},100cqw)`}}>
                     {tagImgs.map((imgObject) => <div><img src={imgObject.px2000}/></div>)}
                 </div>
             </section>
             <section className={styles.bottom}>
-                <button type="button" className={styles.back} onClick={handleClickBack}>Back</button>
                 <div className={styles.bottomNav}>
                     <button type="button" disabled={index === 0} className={styles.previous} onClick={previousImg}>Previous</button>
                     <div>{index+1}/{tagImgs.length}</div>
                     <button type="button" disabled={index === tagImgs.length - 1} className={styles.next} onClick={nextImg}>Next</button>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }
