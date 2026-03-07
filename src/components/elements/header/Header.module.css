@@ -29,8 +29,8 @@ nav:hover{
 nav ul{
     display: flex;
     justify-content: end;
-    background-color: var(--dusty-grape);
-    box-shadow: 0 0 10px 0 var(--gunmetal);
+    background-color: var(--ink-black);
+    /* box-shadow: 0 0 10px 0 var(--gunmetal); */
     padding: 0.5rem;
     border-radius: 5rem 5rem;
 }
@@ -50,7 +50,7 @@ nav ul li a{
     line-height: 2rem;
     cursor: pointer;
     color: var(--bright-snow);
-    background-color: var(--dusty-grape);
+    background-color: var(--ink-black);
     border-radius: 2rem;
     transition: 0.15s;
 }
@@ -68,22 +68,13 @@ nav ul li a:active{
     nav ul{
         display: flex;
         justify-content: space-between;
-        width: 100%;
+        width: fit-content;
     }
     nav ul:hover li a{
         opacity: 1;
     }
     nav ul li a{
-        text-decoration: none;
-        display: block;
         height: 2rem;
         padding: 0rem 1.5rem;
-        font-size: 1rem;
-        line-height: 2rem;
-        cursor: pointer;
-        color: var(--bright-snow);
-        background-color: var(--dusty-grape);
-        border-radius: 2rem;
-        transition: 0.15s;
     }
 }

@@ -32,8 +32,11 @@ main{
     justify-content: left;
     min-height: 100vh;
 }
-.galleryGrid:hover div img{
-    opacity: 0.5;
+.galleryGrid:hover div{
+    opacity: 0.75;
+}
+.galleryGrid div:hover{
+    opacity: 1;
 }
 .tagContainer{
     display: flex;
@@ -93,12 +96,18 @@ main{
     }
     .tagContainer{
         gap: 1rem;
-        margin: 0;
+        margin: 2rem 0;
         padding: 0 0rem;
     }
     .galleryGrid{
         grid-template-columns: repeat(3,1fr);
         gap: 0.125rem;
         margin: 1rem 0.125rem;
+    }
+    .galleryGrid:hover div{
+        opacity: 1;
+    }
+    .galleryGrid div:hover{
+        opacity: 1;
     }
 }

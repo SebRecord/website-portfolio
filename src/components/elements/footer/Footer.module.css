@@ -1,0 +1,54 @@
+footer{
+    display: grid;
+    grid-template-columns: 5fr 2fr 2fr;
+    grid-template-rows: 1fr;
+    align-content: end;
+    align-items: end;
+    background-color: var(--ink-black);
+    color: var(--bright-snow);
+    padding: 4rem;
+    gap: 4rem;
+}
+footer h1,
+footer h2{
+    color: var(--bright-snow);
+}
+.navLinks:hover a,
+.socialSection:hover a{
+    opacity: 0.25;
+}
+a{
+    display: block;
+    text-decoration: none;
+    color: var(--bright-snow);
+    transition: 0.15s;
+}
+.navLinks a:hover,
+.socialSection a:hover{
+    opacity: 1;
+}
+section h4{
+    margin: 0 0 1rem 0
+}
+.socialSection img{
+    height: 3rem;
+}
+.socialSection div{
+    display: flex;
+}
+.socialSection a:active{
+    transform: scale(0.97);
+}
+@media screen and (max-width: 800px){
+    footer{
+        display: flex;
+        flex-flow: column;
+        padding: 4rem 1rem;
+        align-content: start;
+        align-items: start;
+    }
+    .navLinks:hover a,
+    .socialSection:hover a{
+        opacity: 1;
+    }
+}

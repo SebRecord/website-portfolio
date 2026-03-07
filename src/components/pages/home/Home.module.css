@@ -79,7 +79,73 @@ main {
 .technologyIcons .iconCon:hover img{
     transform: scale(1.1);
 }
-
+.gallerySection{
+    padding: 7.5rem 0;
+}
+.galleryCircles{
+    margin: 5rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+.galleryCircles div{
+    height: 30vh;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 15vh;
+    position: relative;
+    transition: 0.15s;
+    cursor: pointer;
+}
+.galleryCircles:hover div{
+    opacity: 0.75;
+}
+.galleryCircles div:hover{
+    opacity: 1;
+}
+.galleryCircles div:active{
+    opacity: 1;
+    transform: scale(0.95);
+}
+.galleryCircles div img{
+    position: absolute;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    border-radius: 15vh;
+}
+.galleryCircles div a{
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 15vh;
+}
+.gallerySection .buttonCon{
+    display: flex;
+    justify-content: end;
+}
+.gallerySection .buttonCon a{
+    text-decoration: none;
+    display: block;
+    height: 3rem;
+    width: fit-content;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    line-height: 2rem;
+    cursor: pointer;
+    color: var(--bright-snow);
+    background-color: var(--ink-black);
+    border-radius: 2rem;
+    transition: 0.15s;
+}
+.gallerySection .buttonCon a:hover{
+    transform: scale(0.95);
+}
+.gallerySection a:active{
+    background-color: var(--bright-snow);
+    color: var(--ink-black);
+}
 @media screen and (max-width: 800px){
     .landingBlock{
         height: 100dvh;
@@ -95,7 +161,7 @@ main {
         display: flex;
         flex-flow: column;
     }
-    .technologies{
+    .gallerySection,.technologies{
         padding: 5rem 0;
     }
     .technologyIcons .iconCon:hover img{
@@ -103,5 +169,14 @@ main {
     }
     .technologyIcons .iconCon:active img{
         transform: scale(1.1);
+    }
+    .galleryCircles div{
+        height: calc(50cqw - 1.5rem);
+    }
+    .galleryCircles{
+        margin: 2rem 0;
+        display: flex;
+        flex-flow: wrap;
+        gap: 1rem;
     }
 }

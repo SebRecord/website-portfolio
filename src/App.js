@@ -12,10 +12,10 @@ function App() {
       <Routes>
         <Route path="/" element={ <Root />}>
           <Route index element={<Navigate to="home"/>}/>
-          <Route path="home" element={ <Home/> }/>
-          <Route path="gallery" element={ <Gallery/> }/>
-          <Route path="gallery/:tag" element={ <GallerySelection/> }/>
-          <Route path="galleryImage" element={ <ImageViewer/> }/>
+          <Route path="/home" element={ <Home/> }/>
+          <Route path="/gallery" element={ <Gallery/> }/>
+          <Route path="/gallery/:tag" element={ <GallerySelection/> }/>
+          <Route path="/galleryImage" element={ <ImageViewer/> }/>
         </Route>
       </Routes>
     </BrowserRouter>

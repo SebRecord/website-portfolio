@@ -1,11 +1,33 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from './Home.module.css'
 import CanvasTest from "./CanvasTest";
 import RoundelPicture from "../../elements/roundelPicture/RoundelPicture";
+import { imgArray2 } from "../gallery/ImgArray";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export default function Home(){
 
     const [selectedTech,setSelectedTech] = useState('');
+    const [randIndex0,setRandIndex0] = useState(0);
+    const [randIndex1,setRandIndex1] = useState(0);
+    const [randIndex2,setRandIndex2] = useState(0);
+
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const firstRandom = Math.floor(Math.random()*imgArray2.length);
+        let secondRandom = Math.floor(Math.random()*imgArray2.length);
+        while(secondRandom === firstRandom){
+            secondRandom = Math.floor(Math.random()*imgArray2.length);
+        }
+        let thirdRandom = Math.floor(Math.random()*imgArray2.length);
+        while(secondRandom === thirdRandom || firstRandom === thirdRandom){
+            thirdRandom = Math.floor(Math.random()*imgArray2.length);
+        }
+        setRandIndex0(firstRandom);
+        setRandIndex1(secondRandom);
+        setRandIndex2(thirdRandom);
+    },[]);
 
     return (
         <main>
@@ -20,7 +42,7 @@ export default function Home(){
                         <p>Based in the South East of England I'm a web devloper with experience making both enticing websites and full stack web apps.<br/><br/>With a background in engineering and a love for creativity, web development is an industry that really lets me play to my own strengths. </p>
                     </div>
                     <div>
-                        <RoundelPicture imgPath={'./imgs/compressed/IMG_7871.jpeg'}/>
+                        <RoundelPicture imgPath={'../imgs/compressed/IMG_7871.jpeg'}/>
                     </div>
                 </div>
             </section>
@@ -56,6 +78,32 @@ export default function Home(){
                         </div>
                     </div>
                 </div>
+            </section>
+            <section className={styles.mediumWidth}>
+                <div className={styles.gallerySection}>
+                    <h3>Gallery</h3>
+                    <div className={styles.galleryCircles}>
+                        <div>
+                            <NavLink target="_top" to={'/gallery'} >
+                                <img src={imgArray2[randIndex0].px1000}/>
+                            </NavLink>
+                        </div>
+                        <div>
+                             <NavLink target="_top" to={'/gallery'} >
+                                <img src={imgArray2[randIndex1].px1000}/>
+                            </NavLink>
+                        </div>
+                        <div>
+                            <NavLink target="_top" to={'/gallery'} >
+                                <img src={imgArray2[randIndex2].px1000}/>
+                            </NavLink>
+                        </div>
+                    </div>
+                    <div className={styles.buttonCon}>
+                        <NavLink target="_top" to={'/gallery'} >View More</NavLink>
+                    </div>
+                </div>
+                
             </section>
         </main>
     )

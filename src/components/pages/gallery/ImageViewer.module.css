@@ -35,7 +35,7 @@
     display: grid;
     cursor: pointer;
     height: 100%;
-    transition: 0.5s;
+    /* transition: 0.5s; */
     justify-content: center;
 }
 .imageReel div{
@@ -93,14 +93,17 @@
     color: var(--bright-snow);
     background-color: var(--dusty-grape);
 }
-.bottomNav button:disabled{
-    opacity: 0.5;
-}
-.previous{
 
+.bottomNav:hover button{
+    opacity: 0.25;
 }
-.next{
-
+.bottomNav button.previous:hover,
+.bottomNav button.next:hover{
+    opacity: 1;
+}
+.bottomNav button.previous:disabled,
+.bottomNav button.next:disabled{
+    opacity: 0;
 }
 .back{
     text-decoration: none;
@@ -117,9 +120,12 @@
     transition: 0.15s;
     border: none;
 }
+.back:hover{
+    transform: scale(0.95);
+}
 .back:active{
-    color: var(--gunmetal);
-    background-color: var(--bright-snow);
+    background-color: var(--dusty-grape);
+    color: var(--bright-snow);
 }
 .mouseTracker{
     position: absolute;
@@ -136,6 +142,7 @@
 @media screen and (max-width: 800px){
     .fixedDiv{
         height: 100dvh;
+        background-color: hsla(180, 11%, 96%, 0.85);
     }
     .top{
         height: 5rem;
@@ -182,5 +189,8 @@
     }
     .mouseTracker{
         display: none;
+    }
+    .bottomNav:hover button{
+        opacity: 1;
     }
 }

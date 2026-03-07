@@ -19,6 +19,8 @@ export default function ImageViewer({open,setOpen,tag,tagImgs}) {
 
     const mouseTrackerRef = useRef(null);
 
+    const imageReelRef = useRef();
+
     const SWIPE_THRESHOLD = 50; // minimum px to count as swipe
 
     const handleClose = () => {
@@ -27,6 +29,17 @@ export default function ImageViewer({open,setOpen,tag,tagImgs}) {
             return searchParams;
         })
     }
+    useEffect(() => {
+        if(imageReelRef){
+            if(open){
+                setTimeout(() => {
+                    imageReelRef.current.style.transition = "0.5s";
+                },500)
+            } else {
+                imageReelRef.current.style.transition = "0s";
+            }
+        }
+    },[open])
     
     useEffect(() => {
         setOpen(searchParams.get('view') === 'true')
@@ -120,7 +133,7 @@ export default function ImageViewer({open,setOpen,tag,tagImgs}) {
     }
 
     const mouseMove = (e) => {
-        mouseTrackerRef.current.style.top = e.clientY+(1.5*16)+'px';
+        mouseTrackerRef.current.style.top = e.clientY-(1.5*16)+'px';
         mouseTrackerRef.current.style.left = e.clientX+(1.5*16)+'px';
         if(e.clientX >= e.target.getBoundingClientRect().right/2){
             if(index === tagImgs.length - 1){
@@ -144,15 +157,15 @@ export default function ImageViewer({open,setOpen,tag,tagImgs}) {
                 <button type="button" className={styles.back} onClick={handleClose}>Close</button>
             </section>
             <section className={styles.middle} onClick={getPosition}>
-                <div className={styles.imageReel} onMouseMove={mouseMove} onMouseEnter={showMouseTracker} onMouseLeave={hideMouseTracker} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{left: `-${index*100}cqw`,gridTemplateColumns: `repeat(${tagImgs.length},100cqw)`}}>
+                <div ref={imageReelRef} className={styles.imageReel} onMouseMove={mouseMove} onMouseEnter={showMouseTracker} onMouseLeave={hideMouseTracker} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{left: `-${index*100}cqw`,gridTemplateColumns: `repeat(${tagImgs.length},100cqw)`}}>
                     {tagImgs.map((imgObject) => <div><img src={imgObject.px2000}/></div>)}
                 </div>
             </section>
             <section className={styles.bottom}>
                 <div className={styles.bottomNav}>
-                    <button type="button" disabled={index === 0} className={styles.previous} onClick={previousImg}>Previous</button>
+                    {index === 0? <button type="button" className={styles.previous} onClick={handleClose}>Close</button> : <button type="button" className={styles.previous} onClick={previousImg}>Previous</button>}
                     <div>{index+1}/{tagImgs.length}</div>
-                    <button type="button" disabled={index === tagImgs.length - 1} className={styles.next} onClick={nextImg}>Next</button>
+                    {index === tagImgs.length - 1? <button type="button" className={styles.next} onClick={handleClose}>Close</button> : <button type="button" className={styles.next} onClick={nextImg}>Next</button>}
                 </div>
             </section>
         </div>

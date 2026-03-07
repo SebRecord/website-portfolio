@@ -1,8 +1,12 @@
 .wrapper{
     position: relative;
     height: 100%;
+    cursor: pointer;
+    transition: 0.15s;
 }
-
+.wrapper:active{
+    transform: scale(0.97);
+}
 .imgWrapperDiv{
     position: absolute;
     height: 100%;
